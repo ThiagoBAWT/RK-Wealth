@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Wealth — Multi Family Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --navy-deep:#0a1329;
+    --navy:#0f1b3d;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:#0f1b3d;
+    font-family:'Inter', sans-serif;
+    color:#e8e5db;
+  }
+  .serif{ font-family:'Fraunces', serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  ::selection{ background:#c8a866; color:#0a1329; }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:0.035; mix-blend-mode:overlay;
+  }
+
+  .brass{ color:#c8a866; }
+  .bg-brass{ background:#c8a866; }
+  .border-brass{ border-color:#c8a866; }
+
+  .navy-elevated{ background:#131f45; }
+  .navy-floating{ background:#182652; }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity 0.9s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* nav link underline */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:#c8a866;
+    transform:scaleX(0); transform-origin:left; transition:transform 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-link:hover::after{ transform:scaleX(1); }
+
+  /* cta button */
+  .cta{
+    transition:transform 0.35s cubic-bezier(.16,1,.3,1), box-shadow 0.35s cubic-bezier(.16,1,.3,1), background-color 0.35s ease;
+  }
+  .cta:hover{ transform:translateY(-2px); box-shadow:0 14px 40px -12px rgba(200,168,102,0.45); }
+  .cta:active{ transform:translateY(0); }
+  .cta:focus-visible{ outline:2px solid #c8a866; outline-offset:3px; }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid #c8a866; outline-offset:3px; }
+
+  /* ledger rows */
+  .ledger-row{ border-bottom:1px solid rgba(232,229,219,0.1); transition:background-color 0.3s ease, padding-left 0.3s ease; }
+  .ledger-row:hover{ background:rgba(200,168,102,0.05); padding-left:8px; }
+
+  /* connective growth line down the page */
+  #growth-line-path{
+    transition: stroke-dashoffset 0.1s linear;
+  }
+
+  .card-elevated{
+    box-shadow: 0 1px 0 rgba(232,229,219,0.06) inset, 0 24px 60px -30px rgba(0,0,0,0.55);
+  }
+
+  .quote-mark{ font-family:'Fraunces', serif; }
+
+  .btn-outline{
+    transition: border-color .35s ease, color .35s ease, transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .btn-outline:hover{ border-color:#c8a866; color:#c8a866; transform:translateY(-2px); }
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- grain texture -->
+  <svg class="grain" width="100%" height="100%">
+    <filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <!-- connective growth line (desktop only, decorative) -->
+  <svg class="hidden lg:block fixed left-[3.2rem] top-0 h-full w-[2px] z-0" viewBox="0 0 2 1000" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="1" y1="0" x2="1" y2="1000" stroke="rgba(232,229,219,0.08)" stroke-width="1"/>
+    <line id="growth-line-path" x1="1" y1="0" x2="1" y2="1000" stroke="#c8a866" stroke-width="1.4" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+  </svg>
+
+  <!-- NAV -->
+  <header class="fixed top-0 left-0 right-0 z-30 backdrop-blur-md bg-[#0a1329]/70 border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-14 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3" aria-label="RK Wealth">
+        <img src="logo.png" alt="RK Wealth" class="h-9 w-auto brightness-0 invert opacity-95">
+      </a>
+      <nav class="hidden md:flex items-center gap-9 text-[13px] tracking-[0.08em] uppercase text-[#c9cbd8]">
+        <a href="#especialidades" class="nav-link">Especialidades</a>
+        <a href="#abordagem" class="nav-link">Abordagem</a>
+        <a href="#quem-atendemos" class="nav-link">Para quem</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+      <a href="#contato" class="cta hidden md:inline-flex items-center gap-2 bg-[#c8a866] text-[#0a1329] font-semibold text-[13px] tracking-wide px-5 py-2.5 rounded-full">
+        Agendar conversa
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden pt-40 pb-28 lg:pt-52 lg:pb-40 px-6 lg:px-14">
+    <div id="gradient-wave" class="absolute inset-0 z-0 opacity-70"></div>
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background:linear-gradient(180deg, rgba(10,19,41,0.25) 0%, rgba(10,19,41,0.55) 55%, #0f1b3d 100%);"></div>
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background:radial-gradient(ellipse 900px 500px at 15% 0%, rgba(200,168,102,0.10), transparent 60%), radial-gradient(ellipse 700px 500px at 100% 30%, rgba(120,140,200,0.08), transparent 60%);"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10 reveal">
+      <p class="mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-8">Multi Family Office · Alto Tietê</p>
+      <h1 class="serif text-[2.6rem] leading-[1.08] sm:text-[3.4rem] lg:text-[4.6rem] lg:leading-[1.05] tracking-[-0.02em] text-[#f3ede4] max-w-3xl">
+        Toda grande conquista<br>
+        <span class="italic font-normal text-[#c8a866]">começa com uma decisão.</span>
+      </h1>
+      <p class="mt-9 text-[#b6bccd] text-[17px] leading-[1.7] max-w-xl">
+        A RK Wealth é o escritório independente de gestão patrimonial de famílias e empresários que decidiram tratar seu patrimônio com a mesma disciplina com que construíram seus negócios.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a href="#contato" class="cta inline-flex items-center gap-2 bg-[#c8a866] text-[#0a1329] font-semibold text-[14px] px-7 py-3.5 rounded-full">
+          Agendar uma conversa
+        </a>
+        <a href="#especialidades" class="btn-outline inline-flex items-center gap-2 border border-white/20 text-[#e8e5db] text-[14px] px-7 py-3.5 rounded-full">
+          Ver especialidades
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSÃO -->
+  <section class="relative px-6 lg:px-14 py-28 lg:py-40 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 900px 500px at 50% 0%, rgba(200,168,102,0.07), transparent 65%);"></div>
+    <div class="max-w-4xl mx-auto relative text-center reveal">
+      <p class="mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-7">Missão</p>
+      <div class="w-12 h-px bg-[#c8a866] mx-auto mb-10"></div>
+      <p class="serif text-[1.9rem] sm:text-[2.5rem] lg:text-[2.9rem] leading-[1.35] text-[#f3ede4]">
+        Proteger e expandir o patrimônio de famílias e empresários com curadoria, transparência e visão de longo prazo.
+      </p>
+      <p class="mt-8 mono text-[12px] tracking-[0.2em] uppercase text-[#6d7794]">Sem vínculo com produtos · Sem conflito de interesse</p>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <section id="especialidades" class="relative px-6 lg:px-14 py-24 lg:py-32 navy-elevated border-y border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-14 flex items-end justify-between flex-wrap gap-6">
+        <div>
+          <p class="mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-4">Especialidades</p>
+          <h2 class="serif text-[2rem] sm:text-[2.6rem] leading-[1.1] text-[#f3ede4]">Curadoria em todas as classes de ativos.</h2>
+        </div>
+        <p class="text-[#8a94ab] text-[15px] max-w-sm leading-relaxed">O diferencial da RK Wealth é a diversidade: uma carteira desenhada entre classes, geografias e estruturas — não dentro de uma prateleira fechada de produtos.</p>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3">
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Rf</span><span class="text-[#e8e5db]">Renda Fixa</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Rv</span><span class="text-[#e8e5db]">Renda Variável</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Mm</span><span class="text-[#e8e5db]">Multimercado</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Int</span><span class="text-[#e8e5db]">Internacional / Offshore</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Pr</span><span class="text-[#e8e5db]">Previdência</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Sc</span><span class="text-[#e8e5db]">Sucessório / Holding</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Pe</span><span class="text-[#e8e5db]">Private Equity</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Ch</span><span class="text-[#e8e5db]">Câmbio &amp; Hedge</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8"><span class="serif text-[#c8a866] text-lg italic mr-3">Im</span><span class="text-[#e8e5db]">Imobiliário</span></div>
+        <div class="ledger-row px-2 py-6 sm:pr-8 sm:col-span-2 lg:col-span-1"><span class="serif text-[#c8a866] text-lg italic mr-3">Cp</span><span class="text-[#e8e5db]">Crédito Privado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABORDAGEM / VALORES -->
+  <section id="abordagem" class="relative px-6 lg:px-14 py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1fr] gap-16">
+      <div class="reveal">
+        <p class="mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-6">Abordagem</p>
+        <blockquote class="serif italic text-[1.6rem] sm:text-[2rem] leading-[1.45] text-[#f3ede4]">
+          <span class="quote-mark text-[#c8a866] text-4xl leading-none align-top mr-1">&ldquo;</span>Não vendemos produtos. Organizamos decisões — as suas, para o patrimônio que sua família levou uma vida para construir.
+        </blockquote>
+      </div>
+      <div class="reveal navy-floating rounded-2xl card-elevated p-9 lg:p-11">
+        <p class="mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-8">Valores</p>
+        <ul class="space-y-0">
+          <li class="flex items-baseline justify-between py-5 border-b border-white/[0.08]">
+            <span class="serif text-[1.35rem] text-[#f3ede4]">Confiança</span>
+            <span class="mono text-[11px] text-[#6d7794]">01</span>
+          </li>
+          <li class="flex items-baseline justify-between py-5 border-b border-white/[0.08]">
+            <span class="serif text-[1.35rem] text-[#f3ede4]">Excelência</span>
+            <span class="mono text-[11px] text-[#6d7794]">02</span>
+          </li>
+          <li class="flex items-baseline justify-between py-5">
+            <span class="serif text-[1.35rem] text-[#f3ede4]">Transparência</span>
+            <span class="mono text-[11px] text-[#6d7794]">03</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section id="quem-atendemos" class="relative px-6 lg:px-14 py-24 lg:py-32 navy-elevated border-y border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <p class="reveal mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-6">Para quem</p>
+      <h2 class="reveal serif text-[2rem] sm:text-[2.6rem] leading-[1.15] text-[#f3ede4] max-w-3xl mb-14">
+        Empresários e famílias com patrimônio acima de R$ 1 milhão, em busca de sucessão bem planejada e diversificação internacional.
+      </h2>
+
+      <div class="reveal grid sm:grid-cols-3 gap-px bg-white/[0.08] rounded-2xl overflow-hidden">
+        <div class="navy-floating p-8">
+          <p class="mono text-[11px] tracking-[0.2em] uppercase text-[#8a94ab] mb-4">Ticket de entrada</p>
+          <p class="serif text-[2rem] text-[#f3ede4]">R$ 500k <span class="text-[#c8a866] text-xl">—</span> R$ 2M</p>
+        </div>
+        <div class="navy-floating p-8">
+          <p class="mono text-[11px] tracking-[0.2em] uppercase text-[#8a94ab] mb-4">Foco</p>
+          <p class="serif text-[1.3rem] text-[#f3ede4] leading-snug">Sucessão patrimonial e diversificação internacional</p>
+        </div>
+        <div class="navy-floating p-8">
+          <p class="mono text-[11px] tracking-[0.2em] uppercase text-[#8a94ab] mb-4">Visão</p>
+          <p class="serif text-[1.3rem] text-[#f3ede4] leading-snug">Referência em gestão patrimonial no Alto Tietê</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANKER / CONTATO -->
+  <section id="contato" class="relative px-6 lg:px-14 py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-16 items-center">
+      <div class="reveal navy-floating rounded-2xl card-elevated p-9 lg:p-11 max-w-sm">
+        <div class="w-14 h-14 rounded-full border border-brass flex items-center justify-center mb-8">
+          <svg width="24" height="24" viewBox="0 0 118 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 96 L46 48 L70 76 L104 22" stroke="#c8a866" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M78 22 L104 22 L104 48" stroke="#c8a866" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <line x1="10" y1="96" x2="108" y2="96" stroke="#c8a866" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="serif text-[1.6rem] text-[#f3ede4] leading-tight">Rafael Kamezawa<br>de Souza</p>
+        <p class="mono text-[11px] tracking-[0.2em] uppercase text-[#c8a866] mt-3">Sócio-fundador</p>
+        <div class="w-8 h-px bg-white/15 my-6"></div>
+        <p class="text-[#8a94ab] text-[14px] leading-relaxed">Consultor patrimonial independente, dedicado à curadoria e à visão de longo prazo para cada família atendida.</p>
+      </div>
+
+      <div class="reveal">
+        <p class="mono text-[12px] tracking-[0.3em] uppercase text-[#8a94ab] mb-6">Contato</p>
+        <h2 class="serif text-[2rem] sm:text-[2.6rem] leading-[1.1] text-[#f3ede4] mb-6">Vamos conversar sobre a sua decisão.</h2>
+        <p class="text-[#b6bccd] text-[16px] leading-[1.7] max-w-lg mb-10">
+          Uma primeira conversa, sem compromisso, para entender seu momento patrimonial e onde a RK Wealth pode contribuir com curadoria e visão de longo prazo.
+        </p>
+
+        <div class="space-y-5 mb-10">
+          <a href="tel:+5511937339040" class="group flex items-center gap-4 text-[#e8e5db]">
+            <span class="flex-none w-11 h-11 rounded-full border border-white/15 flex items-center justify-center group-hover:border-[#c8a866] transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1.1L6.6 10.8Z" fill="#c8a866"/></svg>
+            </span>
+            <span class="text-[15px] group-hover:text-[#c8a866] transition-colors">+55 (11) 93733-9040</span>
+          </a>
+          <a href="mailto:rafakamezawa@gmail.com" class="group flex items-center gap-4 text-[#e8e5db]">
+            <span class="flex-none w-11 h-11 rounded-full border border-white/15 flex items-center justify-center group-hover:border-[#c8a866] transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M2 4h20v16H2V4Zm2 2 8 6 8-6" stroke="#c8a866" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="text-[15px] group-hover:text-[#c8a866] transition-colors">rafakamezawa@gmail.com</span>
+          </a>
+        </div>
+
+        <a href="mailto:rafakamezawa@gmail.com" class="cta inline-flex items-center gap-2 bg-[#c8a866] text-[#0a1329] font-semibold text-[14px] px-7 py-3.5 rounded-full">
+          Agendar uma conversa
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative px-6 lg:px-14 py-14 border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center md:items-end justify-between gap-8">
+      <div class="flex flex-col items-center md:items-start gap-4">
+        <img src="logo.png" alt="RK Wealth" class="h-8 w-auto brightness-0 invert opacity-90">
+        <p class="serif italic text-[#8a94ab] text-[14px]">Toda grande conquista começa com uma decisão.</p>
+      </div>
+      <p class="mono text-[11px] tracking-[0.15em] text-[#5b6478]">© 2026 RK Wealth · Multi Family Office · Alto Tietê, SP</p>
+    </div>
+  </footer>
+
+  <script>
+    // scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    // connective growth line tied to scroll progress
+    const growthLine = document.getElementById('growth-line-path');
+    function updateGrowthLine(){
+      if(!growthLine) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+      const length = 1000;
+      growthLine.style.strokeDashoffset = String(length - length * progress);
+    }
+    window.addEventListener('scroll', updateGrowthLine, { passive:true });
+    updateGrowthLine();
+  </script>
+
+  <!--
+    Ambient gradient-mesh background for the hero, adapted from the classic
+    "Stripe gradient" WebGL technique (MiniGl + simplex-noise vertex/fragment shaders).
+    Ported to plain JS/Canvas for this static-HTML site (no React/TS/shadcn here),
+    scoped to the hero container instead of the full viewport, and tuned to the
+    RK Wealth navy/brass palette at low amplitude so it stays a quiet backdrop.
+  -->
+  <script>
+  (function(){
+    function normalizeColor(hexCode){
+      return [
+        ((hexCode >> 16) & 255) / 255,
+        ((hexCode >> 8) & 255) / 255,
+        (255 & hexCode) / 255,
+      ];
+    }
+
+    function MiniGl(canvas){
+      this.canvas = canvas;
+      this.meshes = [];
+      const gl = canvas.getContext('webgl', { antialias: true });
+      if(!gl) throw new Error('WebGL not supported');
+      this.gl = gl;
+      const context = gl;
+      const _miniGl = this;
+
+      this.Uniform = function(e){
+        this.type = 'float';
+        Object.assign(this, e);
+        const typeMap = { float:'1f', int:'1i', vec2:'2fv', vec3:'3fv', vec4:'4fv', mat4:'Matrix4fv' };
+        this.typeFn = typeMap[this.type] || '1f';
+      };
+      this.Uniform.prototype.update = function(location){
+        if(this.value === undefined || location === null) return;
+        const isMatrix = this.typeFn.indexOf('Matrix') === 0;
+        const fn = 'uniform' + this.typeFn;
+        if(isMatrix){ context[fn](location, this.transpose || false, this.value); }
+        else { context[fn](location, this.value); }
+      };
+      this.Uniform.prototype.getDeclaration = function(name, type, length){
+        if(this.excludeFrom === type) return '';
+        if(this.type === 'array'){
+          return this.value[0].getDeclaration(name, type, this.value.length) +
+            "\nconst int " + name + "_length = " + this.value.length + ";";
+        }
+        if(this.type === 'struct'){
+          let nameNoPrefix = name.replace('u_', '');
+          nameNoPrefix = nameNoPrefix.charAt(0).toUpperCase() + nameNoPrefix.slice(1);
+          const fields = Object.entries(this.value).map(function(entry){
+            return entry[1].getDeclaration(entry[0], type).replace(/^uniform/, '');
+          }).join('');
+          return 'uniform struct ' + nameNoPrefix + ' \n{\n' + fields + '\n} ' + name + (length ? '['+length+']' : '') + ';';
+        }
+        return 'uniform ' + this.type + ' ' + name + (length ? '['+length+']' : '') + ';';
+      };
+
+      this.Attribute = function(e){
+        this.type = context.FLOAT;
+        this.normalized = false;
+        this.buffer = context.createBuffer();
+        Object.assign(this, e);
+      };
+      this.Attribute.prototype.update = function(){
+        if(this.values){
+          context.bindBuffer(this.target, this.buffer);
+          context.bufferData(this.target, this.values, context.STATIC_DRAW);
+        }
+      };
+      this.Attribute.prototype.attach = function(e, t){
+        const n = context.getAttribLocation(t, e);
+        if(this.target === context.ARRAY_BUFFER){
+          context.bindBuffer(this.target, this.buffer);
+          context.enableVertexAttribArray(n);
+          context.vertexAttribPointer(n, this.size, this.type, this.normalized, 0, 0);
+        }
+        return n;
+      };
+      this.Attribute.prototype.use = function(e){
+        context.bindBuffer(this.target, this.buffer);
+        if(this.target === context.ARRAY_BUFFER){
+          context.enableVertexAttribArray(e);
+          context.vertexAttribPointer(e, this.size, this.type, this.normalized, 0, 0);
+        }
+      };
+
+      this.Material = function(vertexShaders, fragments, uniforms){
+        uniforms = uniforms || {};
+        const material = this;
+        function getShader(type, source){
+          const shader = context.createShader(type);
+          context.shaderSource(shader, source);
+          context.compileShader(shader);
+          if(!context.getShaderParameter(shader, context.COMPILE_STATUS)){
+            console.error(context.getShaderInfoLog(shader));
+            throw new Error('Shader compilation error');
+          }
+          return shader;
+        }
+        function getUniformDeclarations(uniforms, type){
+          return Object.entries(uniforms).map(function(entry){
+            return entry[1].getDeclaration(entry[0], type);
+          }).join('\n');
+        }
+        material.uniforms = uniforms;
+        material.uniformInstances = [];
+        const prefix = 'precision highp float;';
+        const vertexSource = prefix + '\n' +
+          'attribute vec4 position;\n' +
+          'attribute vec2 uv;\n' +
+          'attribute vec2 uvNorm;\n' +
+          getUniformDeclarations(_miniGl.commonUniforms, 'vertex') + '\n' +
+          getUniformDeclarations(uniforms, 'vertex') + '\n' +
+          vertexShaders;
+        const fragmentSource = prefix + '\n' +
+          getUniformDeclarations(_miniGl.commonUniforms, 'fragment') + '\n' +
+          getUniformDeclarations(uniforms, 'fragment') + '\n' +
+          fragments;
+
+        material.program = context.createProgram();
+        context.attachShader(material.program, getShader(context.VERTEX_SHADER, vertexSource));
+        context.attachShader(material.program, getShader(context.FRAGMENT_SHADER, fragmentSource));
+        context.linkProgram(material.program);
+        if(!context.getProgramParameter(material.program, context.LINK_STATUS)){
+          console.error(context.getProgramInfoLog(material.program));
+          throw new Error('Program linking error');
+        }
+        context.useProgram(material.program);
+        material.attachUniforms(undefined, _miniGl.commonUniforms);
+        material.attachUniforms(undefined, material.uniforms);
+      };
+      this.Material.prototype.attachUniforms = function(name, uniforms){
+        const self = this;
+        if(name === undefined){
+          Object.entries(uniforms).forEach(function(entry){ self.attachUniforms(entry[0], entry[1]); });
+        } else if(uniforms.type === 'array'){
+          uniforms.value.forEach(function(u, i){ self.attachUniforms(name + '[' + i + ']', u); });
+        } else if(uniforms.type === 'struct'){
+          Object.entries(uniforms.value).forEach(function(entry){ self.attachUniforms(name + '.' + entry[0], entry[1]); });
+        } else {
+          this.uniformInstances.push({ uniform: uniforms, location: context.getUniformLocation(this.program, name) });
+        }
+      };
+
+      this.PlaneGeometry = function(){
+        this.width = 1; this.height = 1; this.vertexCount = 0; this.xSegCount = 0; this.ySegCount = 0;
+        this.attributes = {
+          position: new _miniGl.Attribute({ target: context.ARRAY_BUFFER, size: 3 }),
+          uv: new _miniGl.Attribute({ target: context.ARRAY_BUFFER, size: 2 }),
+          uvNorm: new _miniGl.Attribute({ target: context.ARRAY_BUFFER, size: 2 }),
+          index: new _miniGl.Attribute({ target: context.ELEMENT_ARRAY_BUFFER, size: 3, type: context.UNSIGNED_SHORT }),
+        };
+      };
+      this.PlaneGeometry.prototype.setTopology = function(xSegs, ySegs){
+        xSegs = xSegs || 1; ySegs = ySegs || 1;
+        this.xSegCount = xSegs; this.ySegCount = ySegs;
+        this.vertexCount = (this.xSegCount + 1) * (this.ySegCount + 1);
+        const quadCount = this.xSegCount * this.ySegCount * 2;
+        this.attributes.uv.values = new Float32Array(2 * this.vertexCount);
+        this.attributes.uvNorm.values = new Float32Array(2 * this.vertexCount);
+        this.attributes.index.values = new Uint16Array(3 * quadCount);
+        for(let y = 0; y <= this.ySegCount; y++){
+          for(let x = 0; x <= this.xSegCount; x++){
+            const i = y * (this.xSegCount + 1) + x;
+            this.attributes.uv.values[2*i] = x / this.xSegCount;
+            this.attributes.uv.values[2*i+1] = 1 - y / this.ySegCount;
+            this.attributes.uvNorm.values[2*i] = (x / this.xSegCount) * 2 - 1;
+            this.attributes.uvNorm.values[2*i+1] = 1 - (y / this.ySegCount) * 2;
+            if(x < this.xSegCount && y < this.ySegCount){
+              const s = y * this.xSegCount + x;
+              this.attributes.index.values[6*s] = i;
+              this.attributes.index.values[6*s+1] = i + 1 + this.xSegCount;
+              this.attributes.index.values[6*s+2] = i + 1;
+              this.attributes.index.values[6*s+3] = i + 1;
+              this.attributes.index.values[6*s+4] = i + 1 + this.xSegCount;
+              this.attributes.index.values[6*s+5] = i + 2 + this.xSegCount;
+            }
+          }
+        }
+        this.attributes.uv.update();
+        this.attributes.uvNorm.update();
+        this.attributes.index.update();
+      };
+      this.PlaneGeometry.prototype.setSize = function(width, height){
+        width = width || 1; height = height || 1;
+        this.width = width; this.height = height;
+        this.attributes.position.values = new Float32Array(3 * this.vertexCount);
+        const offsetX = width / -2, offsetY = height / -2;
+        const segWidth = width / this.xSegCount, segHeight = height / this.ySegCount;
+        for(let y = 0; y <= this.ySegCount; y++){
+          const posY = offsetY + y * segHeight;
+          for(let x = 0; x <= this.xSegCount; x++){
+            const posX = offsetX + x * segWidth;
+            const idx = y * (this.xSegCount + 1) + x;
+            this.attributes.position.values[3*idx] = posX;
+            this.attributes.position.values[3*idx+1] = -posY;
+            this.attributes.position.values[3*idx+2] = 0;
+          }
+        }
+        this.attributes.position.update();
+      };
+
+      this.Mesh = function(geometry, material){
+        this.geometry = geometry; this.material = material; this.attributeInstances = [];
+        const self = this;
+        Object.entries(this.geometry.attributes).forEach(function(entry){
+          self.attributeInstances.push({ attribute: entry[1], location: entry[1].attach(entry[0], self.material.program) });
+        });
+        _miniGl.meshes.push(this);
+      };
+      this.Mesh.prototype.draw = function(){
+        context.useProgram(this.material.program);
+        this.material.uniformInstances.forEach(function(u){ u.uniform.update(u.location); });
+        this.attributeInstances.forEach(function(a){ a.attribute.use(a.location); });
+        context.drawElements(context.TRIANGLES, this.geometry.attributes.index.values.length, context.UNSIGNED_SHORT, 0);
+      };
+
+      const identityMatrix = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+      this.commonUniforms = {
+        projectionMatrix: new this.Uniform({ type:'mat4', value: identityMatrix }),
+        modelViewMatrix: new this.Uniform({ type:'mat4', value: identityMatrix }),
+        resolution: new this.Uniform({ type:'vec2', value:[1,1] }),
+        aspectRatio: new this.Uniform({ type:'float', value:1 }),
+      };
+    }
+    MiniGl.prototype.setSize = function(w, h){
+      w = w || 640; h = h || 480;
+      this.width = w; this.height = h;
+      this.canvas.width = w; this.canvas.height = h;
+      this.gl.viewport(0, 0, w, h);
+      this.commonUniforms.resolution.value = [w, h];
+      this.commonUniforms.aspectRatio.value = w / h;
+    };
+    MiniGl.prototype.setOrthographicCamera = function(){
+      this.commonUniforms.projectionMatrix.value = [
+        2/this.width, 0,0,0,
+        0, 2/this.height, 0,0,
+        0,0,-0.001,0,
+        0,0,0,1,
+      ];
+    };
+    MiniGl.prototype.render = function(){
+      this.gl.clearColor(0,0,0,0);
+      this.gl.clearDepth(1);
+      this.meshes.forEach(function(m){ m.draw(); });
+    };
+
+    const VERTEX_SHADER = "\
+vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }\
+vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }\
+vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }\
+vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }\
+float snoise(vec3 v) {\
+  const vec2 C = vec2(1.0/6.0, 1.0/3.0);\
+  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);\
+  vec3 i  = floor(v + dot(v, C.yyy));\
+  vec3 x0 = v - i + dot(i, C.xxx);\
+  vec3 g = step(x0.yzx, x0.xyz);\
+  vec3 l = 1.0 - g;\
+  vec3 i1 = min(g.xyz, l.zxy);\
+  vec3 i2 = max(g.xyz, l.zxy);\
+  vec3 x1 = x0 - i1 + C.xxx;\
+  vec3 x2 = x0 - i2 + C.yyy;\
+  vec3 x3 = x0 - D.yyy;\
+  i = mod289(i);\
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));\
+  float n_ = 0.142857142857;\
+  vec3 ns = n_ * D.wyz - D.xzx;\
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);\
+  vec4 x_ = floor(j * ns.z);\
+  vec4 y_ = floor(j - 7.0 * x_);\
+  vec4 x = x_ *ns.x + ns.yyyy;\
+  vec4 y = y_ *ns.x + ns.yyyy;\
+  vec4 h = 1.0 - abs(x) - abs(y);\
+  vec4 b0 = vec4(x.xy, y.xy);\
+  vec4 b1 = vec4(x.zw, y.zw);\
+  vec4 s0 = floor(b0)*2.0 + 1.0;\
+  vec4 s1 = floor(b1)*2.0 + 1.0;\
+  vec4 sh = -step(h, vec4(0.0));\
+  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;\
+  vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;\
+  vec3 p0 = vec3(a0.xy,h.x);\
+  vec3 p1 = vec3(a0.zw,h.y);\
+  vec3 p2 = vec3(a1.xy,h.z);\
+  vec3 p3 = vec3(a1.zw,h.w);\
+  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));\
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;\
+  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);\
+  m = m * m;\
+  return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));\
+}\
+vec3 blendNormal(vec3 base, vec3 blend, float opacity) { return (blend * opacity + base * (1.0 - opacity)); }\
+varying vec3 v_color;\
+void main() {\
+  float time = u_time * u_noiseSpeed;\
+  vec2 noiseCoord = resolution * uvNorm * u_noiseFreq;\
+  float tilt = resolution.y / 2.0 * uvNorm.y;\
+  float incline = resolution.x * uvNorm.x / 2.0 * u_incline;\
+  float offset = resolution.x / 2.0 * u_incline * mix(u_offsetBottom, u_offsetTop, uv.y);\
+  float noise = snoise(vec3(\
+    noiseCoord.x * u_deformFreq.x + time * u_deformFlow,\
+    noiseCoord.y * u_deformFreq.y,\
+    time * u_deformSpeed + u_deformSeed\
+  )) * u_deformAmp;\
+  noise *= 1.0 - pow(abs(uvNorm.y), 2.0);\
+  noise = max(0.0, noise);\
+  vec3 pos = vec3(position.x, position.y + tilt + incline + noise - offset, position.z);\
+  v_color = u_baseColor;\
+  float n1 = smoothstep(u_l1_floor, u_l1_ceil, snoise(vec3(noiseCoord.x*u_l1_freq.x + time*u_l1_flow, noiseCoord.y*u_l1_freq.y, time*u_l1_speed + u_l1_seed)) / 2.0 + 0.5);\
+  v_color = blendNormal(v_color, u_l1_color, pow(n1, 4.0));\
+  float n2 = smoothstep(u_l2_floor, u_l2_ceil, snoise(vec3(noiseCoord.x*u_l2_freq.x + time*u_l2_flow, noiseCoord.y*u_l2_freq.y, time*u_l2_speed + u_l2_seed)) / 2.0 + 0.5);\
+  v_color = blendNormal(v_color, u_l2_color, pow(n2, 4.0));\
+  float n3 = smoothstep(u_l3_floor, u_l3_ceil, snoise(vec3(noiseCoord.x*u_l3_freq.x + time*u_l3_flow, noiseCoord.y*u_l3_freq.y, time*u_l3_speed + u_l3_seed)) / 2.0 + 0.5);\
+  v_color = blendNormal(v_color, u_l3_color, pow(n3, 4.0));\
+  float n4 = smoothstep(u_l4_floor, u_l4_ceil, snoise(vec3(noiseCoord.x*u_l4_freq.x + time*u_l4_flow, noiseCoord.y*u_l4_freq.y, time*u_l4_speed + u_l4_seed)) / 2.0 + 0.5);\
+  v_color = blendNormal(v_color, u_l4_color, pow(n4, 4.0));\
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);\
+}";
+
+    const FRAGMENT_SHADER = "\
+varying vec3 v_color;\
+void main() {\
+  gl_FragColor = vec4(v_color, 1.0);\
+}";
+
+    function Gradient(canvas, colors, container){
+      this.canvas = canvas;
+      this.colors = colors;
+      this.container = container;
+      this.time = 0;
+      this.last = 0;
+      this.isPlaying = false;
+      this.minigl = new MiniGl(canvas);
+      this.init();
+    }
+    Gradient.prototype.init = function(){
+      const self = this;
+      const U = this.minigl.Uniform;
+      const sectionColors = this.colors.map(function(hex){
+        return normalizeColor(parseInt(hex.replace('#', '0x'), 16));
+      });
+      // exactly 1 base color + 4 wave layers, declared as flat (non-struct, non-array)
+      // uniforms -- struct/array uniforms triggered a shader-recompilation bug on some
+      // ANGLE/D3D11 WebGL backends where the draw call silently failed every frame.
+      const uniforms = {
+        u_time: new U({ value: 0 }),
+        u_noiseFreq: new U({ value: [0.00014, 0.00029], type: 'vec2' }),
+        u_noiseSpeed: new U({ value: 0.000005 }),
+        u_incline: new U({ value: 0 }),
+        u_offsetTop: new U({ value: -0.5 }),
+        u_offsetBottom: new U({ value: -0.5 }),
+        u_deformFreq: new U({ value: [3, 4], type: 'vec2' }),
+        u_deformAmp: new U({ value: 320 }),
+        u_deformSpeed: new U({ value: 10 }),
+        u_deformFlow: new U({ value: 3 }),
+        u_deformSeed: new U({ value: 5 }),
+        u_baseColor: new U({ value: sectionColors[0], type: 'vec3', excludeFrom: 'fragment' }),
+      };
+      // lower floor/ceil = the layer's color shows across more of the canvas;
+      // the last (gold) layer is kept rarer so it reads as an occasional glint.
+      const layerRanges = [
+        { floor: 0.05, ceil: 0.32 },
+        { floor: 0.05, ceil: 0.42 },
+        { floor: 0.05, ceil: 0.52 },
+        { floor: 0.18, ceil: 0.72 },
+      ];
+      for(let i = 1; i <= 4; i++){
+        const c = sectionColors[i] || sectionColors[sectionColors.length - 1];
+        const range = layerRanges[i - 1];
+        uniforms['u_l' + i + '_color'] = new U({ value: c, type: 'vec3' });
+        uniforms['u_l' + i + '_freq'] = new U({ value: [2 + i/5, 3 + i/5], type: 'vec2' });
+        uniforms['u_l' + i + '_speed'] = new U({ value: 11 + 0.3*i });
+        uniforms['u_l' + i + '_flow'] = new U({ value: 6.5 + 0.3*i });
+        uniforms['u_l' + i + '_seed'] = new U({ value: 5 + 10*i });
+        uniforms['u_l' + i + '_floor'] = new U({ value: range.floor });
+        uniforms['u_l' + i + '_ceil'] = new U({ value: range.ceil });
+      }
+      const material = new this.minigl.Material(VERTEX_SHADER, FRAGMENT_SHADER, uniforms);
+      const geometry = new this.minigl.PlaneGeometry();
+      this.mesh = new this.minigl.Mesh(geometry, material);
+      this.resize();
+      this._resizeHandler = function(){ self.resize(); };
+      window.addEventListener('resize', this._resizeHandler);
+    };
+    Gradient.prototype.resize = function(){
+      const rect = this.container.getBoundingClientRect();
+      const width = Math.max(1, Math.round(rect.width));
+      const height = Math.max(1, Math.round(rect.height));
+      this.minigl.setSize(width, height);
+      this.minigl.setOrthographicCamera();
+      const xSegCount = Math.ceil(width * 0.02);
+      const ySegCount = Math.ceil(height * 0.05);
+      this.mesh.geometry.setTopology(xSegCount, ySegCount);
+      this.mesh.geometry.setSize(width, height);
+    };
+    Gradient.prototype.animate = function(timestamp){
+      if(!this.isPlaying) return;
+      this.time += Math.min(timestamp - this.last, 1000/15);
+      this.last = timestamp;
+      this.mesh.material.uniforms.u_time.value = this.time;
+      this.minigl.render();
+      this.animationId = requestAnimationFrame(this.animate.bind(this));
+    };
+    Gradient.prototype.start = function(){
+      this.isPlaying = true;
+      this.last = performance.now();
+      this.animationId = requestAnimationFrame(this.animate.bind(this));
+    };
+    Gradient.prototype.stop = function(){
+      this.isPlaying = false;
+      if(this.animationId) cancelAnimationFrame(this.animationId);
+    };
+
+    const container = document.getElementById('gradient-wave');
+    if(!container) return;
+
+    const canvas = document.createElement('canvas');
+    Object.assign(canvas.style, { position:'absolute', top:'0', left:'0', width:'100%', height:'100%', display:'block' });
+    container.appendChild(canvas);
+
+    try {
+      const gradient = new Gradient(canvas, ['#0a1329', '#1b3a7a', '#24499a', '#33325e', '#c9a15a'], container);
+      gradient.mesh.material.uniforms.u_noiseFreq.value = [0.00016, 0.00030];
+      gradient.mesh.material.uniforms.u_noiseSpeed.value = 0.000006;
+      gradient.mesh.material.uniforms.u_incline.value = 0;
+      gradient.mesh.material.uniforms.u_deformAmp.value = 260;
+      gradient.mesh.material.uniforms.u_deformFlow.value = 2.8;
+      gradient.mesh.material.uniforms.u_deformSpeed.value = 7;
+
+      gradient.start();
+
+      // pause while the hero is off-screen to save cycles
+      const visibilityObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting) gradient.start(); else gradient.stop();
+        });
+      }, { threshold: 0 });
+      visibilityObserver.observe(container);
+    } catch(err){
+      console.warn('Gradient wave unavailable, falling back to static background.', err);
+      container.remove();
+    }
+  })();
+  </script>
+</body>
+</html>
